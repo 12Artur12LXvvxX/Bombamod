@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "bombamod",
+	"version": "${version}",
+	"name": "BOMBAMOD",
+	"description": "Towarzyski mod \"BOMBA\" z ladnym GUI, tracerem, ESP-ramka i animowanym odliczaniem. Dziala wylacznie miedzy graczami, ktorzy rowniez maja zainstalowany ten mod - bez ingerencji w serwer czy cudzy klient bez zgody.",
+	"authors": ["Ty + Claude"],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/bombamod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.bombamod.BombaMod"
+		],
+		"client": [
+			"com.bombamod.BombaModClient"
+		]
+	},
+	"mixins": [
+		"bombamod.client.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.10",
+		"fabric-api": "*",
+		"minecraft": "~1.21.4",
+		"java": ">=21"
+	}
+}

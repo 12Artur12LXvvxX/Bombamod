@@ -19,7 +19,9 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -31,6 +33,17 @@ import java.util.UUID;
 public class BombaModClient implements ClientModInitializer {
 
 	private static KeyBinding openGuiKey;
+
+	// Niektore pola w SoundEvents sa typu SoundEvent, a inne RegistryEntry<SoundEvent> -
+	// te dwa przeciazenia dobieraja wlasciwy wariant automatycznie w czasie kompilacji,
+	// wiec nie trzeba zgadywac, ktore pole jest jakiego typu.
+	private static SoundEvent resolveSound(SoundEvent event) {
+		return event;
+	}
+
+	private static SoundEvent resolveSound(RegistryEntry<SoundEvent> entry) {
+		return entry.value();
+	}
 
 	@Override
 	public void onInitializeClient() {
@@ -60,7 +73,7 @@ public class BombaModClient implements ClientModInitializer {
 					client.inGameHud.setTitle(Text.literal("ZOSTALES ZBOMBARDOWANY!").formatted(Formatting.RED, Formatting.BOLD));
 					client.inGameHud.setSubtitle(Text.literal("Masz " + payload.durationSeconds() + " sekund!").formatted(Formatting.GOLD));
 					client.inGameHud.setTitleTicks(5, 40, 10);
-					client.player.playSound(SoundEvents.ENTITY_WITHER_SPAWN, 0.5f, 1.6f);
+					client.player.playSound(resolveSound(SoundEvents.ENTITY_WITHER_SPAWN), 0.5f, 1.6f);
 				}
 			});
 		});
@@ -106,7 +119,7 @@ public class BombaModClient implements ClientModInitializer {
 			bomb.lastHeartbeatSecond = secondsLeft;
 			float pitch = 1.0f + (1f - secondsLeft / (float) BombaMod.BOMB_DURATION_SECONDS) * 1.1f;
 			client.world.playSound(client.player, target.getX(), target.getY(), target.getZ(),
-					SoundEvents.BLOCK_NOTE_BLOCK_HAT, SoundCategory.PLAYERS, 0.6f, pitch);
+					resolveSound(SoundEvents.BLOCK_NOTE_BLOCK_HAT), SoundCategory.PLAYERS, 0.6f, pitch);
 		}
 
 		// Delikatny dym/iskry nad glowa - tylko lokalny efekt graficzny, bez sieci.
@@ -132,7 +145,7 @@ public class BombaModClient implements ClientModInitializer {
 		if (bomb.targetUuid.equals(client.player.getUuid()) && !bomb.detonationEffectPlayed) {
 			bomb.detonationEffectPlayed = true;
 			ScreenShakeEffect.trigger();
-			client.player.playSound(SoundEvents.ENTITY_GENERIC_EXPLODE, 1.0f, 0.9f);
+			client.player.playSound(resolveSound(SoundEvents.ENTITY_GENERIC_EXPLODE), 1.0f, 0.9f);
 		}
 	}
 

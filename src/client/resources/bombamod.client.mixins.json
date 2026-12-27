@@ -1,4 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.bombamod.mixin",
+	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"CameraShakeMixin",
 		"CameraInvokerMixin"
 	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

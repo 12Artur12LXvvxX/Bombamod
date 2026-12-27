@@ -53,7 +53,7 @@ public class BombaModClient implements ClientModInitializer {
 		openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
 				"key.bombamod.open_gui",
 				InputUtil.Type.KEYSYM,
-				GLFW.GLFW_KEY_L,
+				GLFW.GLFW_KEY_J,
 				"category.bombamod"
 		));
 
